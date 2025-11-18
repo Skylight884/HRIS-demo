@@ -1,0 +1,213 @@
+                                                <div className="mt-4">
+                                                    <div className="flex gap-2">
+                                                        <input
+                                                            type="text"
+                                                            value={commentState[post.id] || ''}
+                                                            onChange={(e) => setCommentState((prev) => ({ ...prev, [post.id]: e.target.value }))}
+                                                            placeholder="Write a comment..."
+                                                            className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-400 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                                                        />
+                                                        <button
+                                                            onClick={() => handleComment(post.id)}
+                                                            disabled={!commentState[post.id]?.trim()}
+                                                            className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-600 disabled:opacity-50"
+                                                        >
+                                                            <Send className="h-4 w-4" />
+                                                        </button>
+                                                    </div>
+                                                    {post.comments && post.comments.length > 0 && (
+                                                        <div className="mt-4 space-y-3">
+                                                            {post.comments.map((comment: any) => (
+                                                                <div key={comment.id} className="flex gap-2">
+                                                                    <img
+                                                                        src={comment.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(comment.author)}&background=0D8ABC&color=fff`}
+                                                                        alt={comment.author}
+                                                                        className="h-8 w-8 rounded-full"
+                                                                    />
+                                                                    <div className="flex-1">
+                                                                        <div className="rounded-lg bg-gray-100 px-3 py-2 dark:bg-slate-700">
+                                                                            <div className="font-medium text-gray-900 dark:text-white">{comment.author}</div>
+                                                                            <p className="text-sm text-gray-700 dark:text-gray-300">{comment.content}</p>
+                                                                        </div>
+                                                                        <div className="mt-1 flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+                                                                            <span>{new Date(comment.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                                                            <button className="hover:text-blue-500">Like</button>
+                                                                            <button className="hover:text-blue-500">Reply</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Right Sidebar - Suggestions & Analytics */}
+                        <div className="hidden space-y-6 lg:block">
+                            {/* Suggested Connections */}
+                            <div className="rounded-2xl border border-blue-200/30 bg-white/80 p-4 shadow-xl md:p-6 dark:border-blue-700/30 dark:bg-slate-800/80">
+                                <div className="mb-4 flex items-center justify-between">
+                                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Suggested Connections</h3>
+                                    <button className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400">See All</button>
+                                </div>
+                                <div className="space-y-4">
+                                    {[
+                                        { name: 'Dr. Sarah Johnson', department: 'Cardiology', mutual: '5 mutual connections' },
+                                        { name: 'Dr. Michael Chen', department: 'Neurology', mutual: '3 mutual connections' },
+                                        { name: 'Nurse Emily Rodriguez', department: 'Emergency', mutual: '7 mutual connections' },
+                                    ].map((person, index) => (
+                                        <div key={index} className="flex items-center justify-between">
+                                            <div className="flex items-center gap-3">
+                                                <img
+                                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(person.name)}&background=0D8ABC&color=fff`}
+                                                    alt={person.name}
+                                                    className="h-10 w-10 rounded-full"
+                                                />
+                                                <div>
+                                                    <div className="font-medium text-gray-900 dark:text-white">{person.name}</div>
+                                                    <div className="text-sm text-gray-500 dark:text-gray-400">{person.department}</div>
+                                                </div>
+                                            </div>
+                                            <button className="rounded-lg bg-blue-500 px-3 py-1 text-sm text-white transition hover:bg-blue-600">
+                                                Connect
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Recent Achievements */}
+                            <div className="rounded-2xl border border-blue-200/30 bg-white/80 p-4 shadow-xl md:p-6 dark:border-blue-700/30 dark:bg-slate-800/80">
+                                <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Recent Achievements</h3>
+                                <div className="space-y-4">
+                                    {[
+                                        {
+                                            title: 'Patient Care Excellence',
+                                            description: 'Awarded for outstanding patient care',
+                                            date: '2 days ago',
+                                            icon: Award,
+                                        },
+                                        {
+                                            title: 'Research Publication',
+                                            description: 'Published paper in Medical Journal',
+                                            date: '1 week ago',
+                                            icon: FileText,
+                                        },
+                                        {
+                                            title: 'Team Leadership',
+                                            description: 'Led successful emergency response',
+                                            date: '2 weeks ago',
+                                            icon: Users,
+                                        },
+                                    ].map((achievement, index) => {
+                                        const IconComponent = achievement.icon;
+                                        return (
+                                            <div key={index} className="flex items-start gap-3">
+                                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-900/30">
+                                                    <IconComponent className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
+                                                </div>
+                                                <div>
+                                                    <h4 className="font-medium text-gray-900 dark:text-white">{achievement.title}</h4>
+                                                    <p className="text-sm text-gray-600 dark:text-gray-400">{achievement.description}</p>
+                                                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{achievement.date}</p>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {/* Engagement Analytics */}
+                            <div className="rounded-2xl border border-blue-200/30 bg-white/80 p-6 shadow-xl dark:border-blue-700/30 dark:bg-slate-800/80">
+                                <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Your Engagement</h3>
+                                <div className="space-y-4">
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30">
+                                                <Eye className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                            </div>
+                                            <span className="text-sm text-gray-700 dark:text-gray-200">Profile Views</span>
+                                        </div>
+                                        <span className="font-semibold text-gray-900 dark:text-white">1,247</span>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
+                                                <ThumbsUp className="h-4 w-4 text-green-600 dark:text-green-400" />
+                                            </div>
+                                            <span className="text-sm text-gray-700 dark:text-gray-200">Total Likes</span>
+                                        </div>
+                                        <span className="font-semibold text-gray-900 dark:text-white">456</span>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-900/30">
+                                                <MessageCircle className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+                                            </div>
+                                            <span className="text-sm text-gray-700 dark:text-gray-200">Comments</span>
+                                        </div>
+                                        <span className="font-semibold text-gray-900 dark:text-white">89</span>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900/30">
+                                                <BarChart3 className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+                                            </div>
+                                            <span className="text-sm text-gray-700 dark:text-gray-200">Posts</span>
+                                        </div>
+                                        <span className="font-semibold text-gray-900 dark:text-white">23</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Report Modal */}
+            {Object.keys(reportModalOpen).map(
+                (postId) =>
+                    reportModalOpen[parseInt(postId)] && (
+                        <div key={postId} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+                            <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-slate-800">
+                                <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Report Post</h3>
+                                <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
+                                    Please provide a reason for reporting this post. This helps us maintain a safe community.
+                                </p>
+                                <textarea
+                                    className="w-full rounded-lg border border-gray-200 bg-white p-3 text-gray-900 shadow-sm focus:border-blue-400 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                                    rows={3}
+                                    placeholder="Enter reason for reporting..."
+                                    value={reportReason[parseInt(postId)] || ''}
+                                    onChange={(e) => setReportReason((prev) => ({ ...prev, [parseInt(postId)]: e.target.value }))}
+                                />
+                                <div className="mt-6 flex gap-3">
+                                    <button
+                                        onClick={() => {
+                                            setReportModalOpen((prev) => ({ ...prev, [parseInt(postId)]: false }));
+                                            setReportReason((prev) => ({ ...prev, [parseInt(postId)]: '' }));
+                                        }}
+                                        className="flex-1 rounded-lg border border-gray-200 px-4 py-2 text-gray-700 transition hover:bg-gray-50 dark:border-slate-700 dark:text-gray-300 dark:hover:bg-slate-700"
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        onClick={() => handleReport(parseInt(postId))}
+                                        disabled={!reportReason[parseInt(postId)]?.trim()}
+                                        className="flex-1 rounded-lg bg-orange-500 px-4 py-2 text-white transition hover:bg-orange-600 disabled:opacity-50"
+                                    >
+                                        Report Post
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    ),
+            )}
+        </AppLayout>
+    );
+}
